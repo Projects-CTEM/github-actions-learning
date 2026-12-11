@@ -1,0 +1,34 @@
+
+name: My First GitHub Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  first-job:
+    name: Learning Runner
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Display message
+        run: echo "Welcome to GitHub Actions"
+
+      - name: Show operating system
+        run: uname -a
+
+      - name: Show current directory
+        run: pwd
+
+      - name: List repository files
+        run: ls -la
+
+      - name: Show completion
+        run: echo "Workflow completed successfully"
