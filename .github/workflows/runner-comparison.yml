@@ -1,0 +1,45 @@
+
+name: Runner Comparison Lab
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+
+  ubuntu-runner:
+    name: Ubuntu Hosted Runner
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display runner details
+        run: |
+          echo "Operating System: $RUNNER_OS"
+          echo "Architecture: $RUNNER_ARCH"
+          echo "Runner: $RUNNER_NAME"
+          echo "User: $(whoami)"
+          echo "Hostname: $(hostname)"
+
+      - name: Display Linux information
+        run: cat /etc/os-release
+
+  windows-runner:
+    name: Windows Hosted Runner
+    runs-on: windows-latest
+
+    steps:
+      - name: Display runner details
+        shell: pwsh
+        run: |
+          Write-Output "Operating System: $env:RUNNER_OS"
+          Write-Output "Architecture: $env:RUNNER_ARCH"
+          Write-Output "Runner: $env:RUNNER_NAME"
+          Write-Output "User: $env:USERNAME"
+          Write-Output "Hostname: $env:COMPUTERNAME"
+
+      - name: Display Windows information
+        shell: pwsh
+        run: Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion
+
